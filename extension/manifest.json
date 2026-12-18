@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn 职位导出",
+  "version": "1.4.3",
+  "minimum_chrome_version": "116",
+  "description": "从当前职位结果标签页读取列表及职位详情，并保存为本地文件。",
+  "permissions": ["activeTab", "scripting", "storage", "unlimitedStorage"],
+  "action": { "default_title": "打开职位导出面板" },
+  "background": { "service_worker": "open-panel.js" }
+}

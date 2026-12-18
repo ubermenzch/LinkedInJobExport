@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn 职位导出</title>
+<link rel="stylesheet" href="panel.css">
+<main>
+  <h1>LinkedIn 职位导出</h1>
+  <section id="automatic" hidden>
+    <p>在已登录的职位搜索结果第 1 页打开面板。运行时请保留原标签页。</p>
+    <label class="trial"><input id="one-page" type="checkbox"> 只导出当前页</label>
+    <div class="actions">
+      <button id="start">开始导出</button>
+      <button id="stop" class="secondary" disabled>停止</button>
+      <button id="repair" class="secondary" hidden>补采已收录职位说明</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <p id="sources" hidden></p>
+    <details id="warnings" hidden>
+      <summary>查看待补资料</summary>
+      <ul id="warning-items"></ul>
+    </details>
+  </section>
+  <div id="exports" class="actions" hidden>
+    <button id="csv" class="secondary">下载 CSV（含职位链接）</button>
+    <button id="json" class="secondary">下载 JSON（含职位链接）</button>
+  </div>
+  <div id="diagnostics" class="actions" hidden>
+    <button id="download-diagnostics" class="secondary">下载诊断日志</button>
+  </div>
+  <details id="manual">
+    <summary>导入手动复制的网页文字</summary>
+    <p>把职位列表和详情复制到下面。翻页或切换职位后可继续粘贴并合并。</p>
+    <label class="field" for="paste-url">当前页网址（可选）</label>
+    <input id="paste-url" type="url" placeholder="https://www.linkedin.com/jobs/search-results/…">
+    <label class="field" for="paste-text">职位网页文字</label>
+    <textarea id="paste-text" rows="6"></textarea>
+    <div class="actions">
+      <button id="import" class="secondary">导入并合并</button>
+    </div>
+    <p id="import-status" role="status"></p>
+  </details>
+</main>
+<script type="module" src="panel.js"></script>
+</html>
